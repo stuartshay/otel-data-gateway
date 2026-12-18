@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+/packages/graphql-types/schema.graphql
 
 # Environment
 .env

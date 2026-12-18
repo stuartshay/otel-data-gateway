@@ -12,7 +12,7 @@ All automation, assistants, and developers must follow
 
 ## Quick Reference
 
-- **Language**: Node.js 24 / TypeScript 5.9 / Apollo Server 4
+- **Language**: Node.js 24 / TypeScript 7.1 / Apollo Server 5
 - **Development branch**: `develop` (default working branch)
 - **Production branch**: `master` (releases only, PR-only)
 - **Lint before commit**: `npm run lint:all`

@@ -18,7 +18,7 @@ endpoints from otel-data-api to a unified GraphQL API for otel-ui consumption.
 
 | Property     | Value                           |
 | ------------ | ------------------------------- |
-| Language     | Node.js 24 / TypeScript 5.9     |
+| Language     | Node.js 24 / TypeScript 7.1     |
 | Framework    | Apollo Server 5                 |
 | REST Backend | otel-data-api (FastAPI)         |
 | K8s Cluster  | k8s-pi5-cluster                 |
@@ -194,7 +194,7 @@ When starting the full local stack, start services in this order:
 npm run dev           # Start dev server (watch mode)
 npm run build         # Build for production
 npm run start         # Start production server
-npm run lint          # Run ESLint
+npm run lint          # Run Oxlint
 npm run lint:all      # Run all linters
 npm run format        # Format code
 npm run type-check    # TypeScript check
