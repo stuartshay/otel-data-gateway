@@ -15,7 +15,7 @@ echo -e "${GREEN}otel-data-gateway Setup${NC}"
 echo -e "${GREEN}=================================${NC}"
 echo ""
 
-REQUIRED_NODE_VERSION="24"
+REQUIRED_NODE_VERSION=$(<.nvmrc)
 
 ensure_env_entry() {
     local key="$1"
@@ -46,13 +46,13 @@ if [ -s "$HOME/.nvm/nvm.sh" ]; then
     echo -e "${GREEN}✓ nvm found${NC}"
 
     echo -e "${YELLOW}Checking for Node.js ${REQUIRED_NODE_VERSION}...${NC}"
-    if ! nvm use --delete-prefix ${REQUIRED_NODE_VERSION} &>/dev/null; then
+    if ! nvm use --delete-prefix "${REQUIRED_NODE_VERSION}" &>/dev/null; then
         echo -e "${YELLOW}Installing Node.js ${REQUIRED_NODE_VERSION}...${NC}"
-        nvm install ${REQUIRED_NODE_VERSION}
-        nvm use --delete-prefix ${REQUIRED_NODE_VERSION}
+        nvm install "${REQUIRED_NODE_VERSION}"
+        nvm use --delete-prefix "${REQUIRED_NODE_VERSION}"
     else
         echo -e "${GREEN}✓ Node.js ${REQUIRED_NODE_VERSION} already installed${NC}"
-        nvm use --delete-prefix ${REQUIRED_NODE_VERSION}
+        nvm use --delete-prefix "${REQUIRED_NODE_VERSION}"
     fi
 else
     echo -e "${YELLOW}⚠ nvm not found, checking system Node.js...${NC}"

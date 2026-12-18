@@ -4,7 +4,7 @@
 # Pinned to $BUILDPLATFORM because tsc output is architecture-independent.
 # Build-stage dependencies are not copied into the final runtime image.
 # =============================================================================
-FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -23,7 +23,7 @@ RUN npm run build
 # Stage 2: Production deps (runs on the TARGET platform)
 # Installs production-only dependencies for the runtime architecture.
 # =============================================================================
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 
 WORKDIR /app
 
@@ -34,7 +34,7 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
 # =============================================================================
 # Stage 3: Production runtime
 # =============================================================================
-FROM node:24-alpine
+FROM node:26-alpine
 
 # hadolint ignore=DL3018
 RUN apk add --no-cache tini
@@ -53,7 +53,7 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 EXPOSE 4000
 
-# 1000 is node:24-alpine's built-in "node" user's UID -- numeric so it
+# 1000 is node:26-alpine's built-in "node" user's UID -- numeric so it
 # resolves without a passwd lookup on hosts that don't share this image's
 # user database.
 USER 1000

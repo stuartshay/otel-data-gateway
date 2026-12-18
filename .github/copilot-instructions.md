@@ -18,7 +18,7 @@ endpoints from otel-data-api to a unified GraphQL API for otel-ui consumption.
 
 | Property     | Value                           |
 | ------------ | ------------------------------- |
-| Language     | Node.js 24 / TypeScript 7.1     |
+| Language     | Node.js 26 / TypeScript 7.1     |
 | Framework    | Apollo Server 5                 |
 | REST Backend | otel-data-api (FastAPI)         |
 | K8s Cluster  | k8s-pi5-cluster                 |

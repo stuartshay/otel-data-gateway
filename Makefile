@@ -10,7 +10,6 @@
 # Variables
 DOCKER_IMAGE := stuartshay/otel-data-gateway
 DOCKER_TAG := latest
-NODE_VERSION := 24
 SONAR_TOKEN_FROM_ENV := $(SONAR_TOKEN)
 
 ifneq (,$(wildcard .env))
