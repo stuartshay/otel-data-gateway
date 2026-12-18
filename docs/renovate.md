@@ -74,14 +74,16 @@ listed here fall through to the default manager label only.
 - **`apollo-server`** — labels: `graphql`, `apollo`, `runtime` · scope:
   `deps/apollo`
   - `@apollo/server`, `@as-integrations/express5`, `graphql`, `graphql-tag`
+  - Keep GraphQL 16, Apollo 5 and the Express integration 1.x together until
+    OpenTelemetry supports GraphQL 17. Verify resolver spans before upgrading.
 - **`graphql-codegen`** — labels: `graphql`, `codegen`, `dev-deps` · scope:
   `deps/codegen`
   - `@graphql-codegen/cli`, `@graphql-codegen/typescript`,
     `@graphql-codegen/typescript-resolvers`
-- **`eslint`** — labels: `linting`, `dev-deps` · scope: `deps/eslint`
-  - `eslint`, `@eslint/js`, `typescript-eslint`, `globals`
+- **`oxlint`** — labels: `linting`, `dev-deps` · scope: `deps/oxlint`
+  - Review Oxlint upgrades manually for Intel N5100 compatibility.
 - **`jest`** — labels: `testing`, `dev-deps` · scope: `deps/testing`
-  - `jest`, `@jest/globals`, `ts-jest`
+  - `jest`, `@jest/globals`, `@swc/core`, `@swc/jest`
 - **`formatting-tools`** — labels: `formatting`, `dev-deps` · scope:
   `deps/formatting`
   - `cspell`, `prettier`, `markdownlint-cli2`, `husky`, `lint-staged`

@@ -34,7 +34,7 @@ GitHub (stuartshay/otel-data-gateway)
 
 **Key Components**:
 
-- **Server**: Node.js 24 / TypeScript 5.9 / Apollo Server 5 / GraphQL 16
+- **Server**: Node.js 24 / TypeScript 7.1 / Apollo Server 5 / GraphQL 16
 - **Upstream API**: otel-data-api (REST) via internal K8s service URL
 - **Docker**: Multi-arch (amd64/arm64) images on Docker Hub, node:24-alpine
 - **Deployment**: Kubernetes (1 replica, RollingUpdate)
@@ -153,7 +153,7 @@ git rebase origin/master
 # 1. Install dependencies
 npm ci
 
-# 2. ESLint
+# 2. Oxlint
 npm run lint
 
 # 3. TypeScript check
@@ -182,7 +182,7 @@ curl -s http://localhost:4000/ \
 **Checklist**:
 
 - [ ] Rebased onto master (`git fetch origin master && git rebase origin/master`)
-- [ ] ESLint clean (`npm run lint`)
+- [ ] Oxlint clean (`npm run lint`)
 - [ ] TypeScript compiles (`npm run type-check`)
 - [ ] Build succeeds (`npm run build`)
 - [ ] Tests pass (`npm test`)
@@ -379,7 +379,7 @@ via kubectl to verify the gateway's own deployed version.
 
 | Check               | Command              | Expected                    |
 | ------------------- | -------------------- | --------------------------- |
-| ESLint              | `npm run lint`       | No errors                   |
+| Oxlint              | `npm run lint`       | No errors                   |
 | TypeScript          | `npm run type-check` | No errors                   |
 | Build               | `npm run build`      | Compiles to dist/           |
 | Tests               | `npm test`           | All passed                  |

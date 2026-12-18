@@ -13,6 +13,7 @@ on:
 
 jobs:
   lint:
+    # Keep the check name required by branch protection.
     name: ESLint and TypeScript Check
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
@@ -29,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run ESLint
+      - name: Run Oxlint
         run: npm run lint
 
       - name: TypeScript Check

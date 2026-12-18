@@ -30,8 +30,7 @@ AGENTS.md
 docs
 
 # Lint/format configs (not needed inside image)
-.eslintrc*
-eslint.config.js
+.oxlintrc.json
 .prettierrc
 .prettierignore
 .markdownlint.yaml

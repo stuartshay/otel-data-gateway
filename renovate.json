@@ -6,8 +6,10 @@
   "schedule": ["before 6am on Monday"],
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "🤖 Renovate Dependency Dashboard",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "🤖 Renovate Dependency Dashboard"
+  },
   "enabledManagers": ["npm", "dockerfile", "github-actions"],
   "packageRules": [
     {
@@ -16,11 +18,16 @@
       "enabled": false
     },
     {
-      "description": "Hold GraphQL at v16 until dependent tooling supports v17",
+      "description": "Keep GraphQL on v16 until OpenTelemetry supports v17",
       "matchPackageNames": ["graphql"],
       "allowedVersions": "<17"
     },
-
+    {
+      "description": "Keep Apollo and Express integration compatible with GraphQL 16",
+      "matchPackageNames": ["@apollo/server", "@as-integrations/express5"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
     {
       "description": "Severity label: patch updates",
       "matchUpdateTypes": ["patch"],
@@ -38,7 +45,6 @@
       "automerge": false,
       "prPriority": 10
     },
-
     {
       "description": "Auto-merge patch updates for npm dependencies",
       "matchManagers": ["npm"],
@@ -53,7 +59,6 @@
       "automerge": false,
       "addLabels": ["needs-review"]
     },
-
     {
       "description": "Manager tag: npm",
       "matchManagers": ["npm"],
@@ -69,7 +74,6 @@
       "matchManagers": ["github-actions"],
       "addLabels": ["ci", "github-actions"]
     },
-
     {
       "description": "Group Apollo Server / GraphQL runtime ecosystem",
       "matchPackageNames": [
@@ -96,16 +100,17 @@
       "semanticCommitScope": "deps/codegen"
     },
     {
-      "description": "Group ESLint ecosystem",
-      "matchPackageNames": ["eslint", "@eslint/js", "typescript-eslint", "globals"],
-      "groupName": "eslint",
-      "groupSlug": "eslint",
+      "description": "Review Oxlint upgrades on the Intel N5100 before merging",
+      "matchPackageNames": ["oxlint"],
+      "groupName": "oxlint",
+      "groupSlug": "oxlint",
       "addLabels": ["linting", "dev-deps"],
-      "semanticCommitScope": "deps/eslint"
+      "semanticCommitScope": "deps/oxlint",
+      "automerge": false
     },
     {
       "description": "Group Jest testing",
-      "matchPackageNames": ["jest", "@jest/globals", "ts-jest"],
+      "matchPackageNames": ["jest", "@jest/globals", "@swc/core", "@swc/jest"],
       "groupName": "jest",
       "groupSlug": "jest",
       "addLabels": ["testing", "dev-deps"],
@@ -144,7 +149,6 @@
       "addLabels": ["runtime"],
       "semanticCommitScope": "deps/express"
     },
-
     {
       "description": "Docker base image updates (minor/patch auto-merge)",
       "matchManagers": ["dockerfile"],
@@ -160,7 +164,6 @@
       "addLabels": ["needs-review"],
       "semanticCommitScope": "deps/docker"
     },
-
     {
       "description": "GitHub Actions minor/patch updates (auto-merge)",
       "matchManagers": ["github-actions"],

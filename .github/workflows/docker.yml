@@ -252,19 +252,19 @@ jobs:
           # Regenerate the published type artifacts from the GraphQL schema.
           npm run build:types-package
 
-          # Compare regenerated artifacts against the committed versions. This
-          # catches cases where the schema changed but generated artifacts were
-          # not committed, and where the committed artifacts changed in the push.
+          # The package schema is a build-time copy. Verify it ships unchanged
+          # and detect updates from the source schema and public declarations.
+          cmp src/schema/schema.graphql packages/graphql-types/schema.graphql
           SHOULD_PUBLISH=false
 
           if [ "$FORCE_PUBLISH_TYPES" = "true" ]; then
             echo "✓ Manual publish requested via workflow_dispatch"
             SHOULD_PUBLISH=true
-          elif ! git diff --quiet -- packages/graphql-types/index.d.ts packages/graphql-types/schema.graphql 2>/dev/null; then
+          elif ! git diff --quiet -- packages/graphql-types/index.d.ts 2>/dev/null; then
             echo "✓ Generated types differ from committed versions"
             SHOULD_PUBLISH=true
           elif git rev-parse HEAD^ >/dev/null 2>&1 && \
-               ! git diff --quiet HEAD^ HEAD -- packages/graphql-types/index.d.ts packages/graphql-types/schema.graphql src/schema/schema.graphql 2>/dev/null; then
+               ! git diff --quiet HEAD^ HEAD -- packages/graphql-types/index.d.ts src/schema/schema.graphql 2>/dev/null; then
             echo "✓ Committed schema/type artifacts changed in this push"
             SHOULD_PUBLISH=true
           else
