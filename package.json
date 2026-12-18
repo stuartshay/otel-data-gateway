@@ -4,6 +4,9 @@
   "description": "Apollo Server GraphQL BFF gateway for otel-data-api",
   "type": "module",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "npm run codegen && tsc && cp src/schema/schema.graphql dist/schema/schema.graphql",

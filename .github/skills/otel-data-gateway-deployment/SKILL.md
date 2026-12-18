@@ -34,9 +34,9 @@ GitHub (stuartshay/otel-data-gateway)
 
 **Key Components**:
 
-- **Server**: Node.js 24 / TypeScript 7.1 / Apollo Server 5 / GraphQL 16
+- **Server**: Node.js 26 / TypeScript 7.1 / Apollo Server 5 / GraphQL 16
 - **Upstream API**: otel-data-api (REST) via internal K8s service URL
-- **Docker**: Multi-arch (amd64/arm64) images on Docker Hub, node:24-alpine
+- **Docker**: Multi-arch (amd64/arm64) images on Docker Hub, node:26-alpine
 - **Deployment**: Kubernetes (1 replica, RollingUpdate)
 - **GitOps**: k8s-gitops → Argo CD auto-sync
 - **Domain**: gateway.lab.informationcart.com (MetalLB 192.168.1.100)
